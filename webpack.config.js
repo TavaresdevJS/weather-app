@@ -1,0 +1,26 @@
+// webpack.config.js
+import path from "node:path";
+
+export default {
+  mode: "development",
+  entry: "./src/index.html",
+  output: {
+    module: true,
+    path: path.resolve(import.meta.dirname, "dist"),
+    clean: true,
+  },
+  devtool: "source-map",
+  devServer: {
+    watchFiles: ["./src/**/*"],
+    hot: false,
+    liveReload: true,
+  },
+  module: {
+    rules: [
+      {
+        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        type: "asset/resource",
+      },
+    ],
+  },
+};
