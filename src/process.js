@@ -4,14 +4,15 @@ import { getWeather } from './api.js';
 
 export const processWeather = weather => {
   const { resolvedAddress, timezone } = weather;
-  const { temp, humidity, feelslike, windspeed } = weather.currentConditions;
-  const forecast = weather.days.slice(1, 5).map(day => {
+  const { temp, humidity, feelslike, windspeed, conditions, icon } =
+    weather.currentConditions;
+  const forecast = weather.days.slice(1, 6).map(day => {
     const {
       datetime,
       tempmin: min,
       tempmax: max,
       precipprob: chanceRain,
-      conditions: condition,
+      conditions: conditions,
       icon,
     } = day;
     return {
@@ -19,7 +20,7 @@ export const processWeather = weather => {
       min,
       max,
       chanceRain,
-      condition,
+      conditions,
       icon,
     };
   });
@@ -28,7 +29,6 @@ export const processWeather = weather => {
     tempmin: min,
     tempmax: max,
     precipprob: chanceRain,
-    conditions: condition,
   } = weather.days[0];
 
   return {
@@ -42,6 +42,7 @@ export const processWeather = weather => {
     min,
     max,
     chanceRain,
-    condition,
+    conditions,
+    icon,
   };
 };
