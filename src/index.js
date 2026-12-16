@@ -12,3 +12,4 @@ console.log(weather.temp);
 console.log(weather.condition);
 console.log(weather.min);
 console.log(weather.max);
+console.log(weather.feelslike);
