@@ -1,7 +1,5 @@
 // process.js
 
-import { getWeather } from './api.js';
-
 export const processWeather = weather => {
   const { resolvedAddress, timezone } = weather;
   const { temp, humidity, feelslike, windspeed, conditions, icon } =
@@ -12,7 +10,7 @@ export const processWeather = weather => {
       tempmin: min,
       tempmax: max,
       precipprob: chanceRain,
-      conditions: conditions,
+      conditions,
       icon,
     } = day;
     return {
