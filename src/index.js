@@ -2,15 +2,16 @@
 
 import { getWeather } from './api.js';
 import { processWeather } from './process.js';
+import { renderWeather } from './dom.js';
 
-const result = await getWeather('Guarapuava');
-console.log(result);
+const selectLocation = document.querySelector('.select-location');
+const locationInput = document.getElementById('location');
 
-const weather = processWeather(result);
-
-console.log(weather.temp);
-console.log(weather.conditions);
-console.log(weather.min);
-console.log(weather.max);
-console.log(weather.feelslike);
-console.log(weather.forecast.length);
+selectLocation.addEventListener('submit', async e => {
+  e.preventDefault();
+  const city = locationInput.value.trim();
+  if (!city) return;
+  const result = await getWeather(city);
+  const weather = processWeather(result);
+  console.log(weather);
+});
