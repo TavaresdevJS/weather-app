@@ -1,9 +1,9 @@
 console.log('yooo');
 
-async function getWeather() {
+async function getWeather(location) {
   try {
     const response = await fetch(
-      'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/London,UK?unitGroup=metric',
+      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric`,
     );
     const data = await response.json();
     console.log(data);
@@ -12,4 +12,4 @@ async function getWeather() {
   }
 }
 
-getWeather();
+getWeather('Guarapuava');
