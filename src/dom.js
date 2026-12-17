@@ -22,7 +22,7 @@ export const renderWeather = weather => {
    </div> 
    <div class="city-stats">
      <div class="city-temperature">
-        <img src="${icons[weather.icon]}" alt="${weather.conditions}">
+        <img class="weather-icon" src="${icons[weather.icon]}" alt="${weather.conditions}">
         <div class="temperature-display">
             <p class="temperature">${weather.temp}</p>
             <p>${weather.conditions}</p>
