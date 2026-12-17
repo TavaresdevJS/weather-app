@@ -13,5 +13,6 @@ export async function getWeather(location) {
     return data;
   } catch (error) {
     console.error(error);
+    throw error;
   }
 }

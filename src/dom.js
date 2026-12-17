@@ -1,6 +1,9 @@
 // dom.js
 
-import { getWeather } from './api.js';
-import { processWeather } from './process.js';
+const errorSpan = document.querySelector('.error-message');
+
+export const showError = city => {
+  errorSpan.textContent = `Couldn't find ${city} please try again`;
+};
 
 export const renderWeather = () => {};
