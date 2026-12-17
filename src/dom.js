@@ -11,6 +11,10 @@ export const clearError = () => {
   errorSpan.textContent = '';
 };
 
+export const clearWeather = () => {
+  weatherContainer.innerHTML = '';
+};
+
 export const renderWeather = weather => {
   const weatherMarkup = `<div class="city-name">
      <h2 class="city-header">${weather.resolvedAddress.charAt(0).toUpperCase() + weather.resolvedAddress.slice(1)}</h2>
