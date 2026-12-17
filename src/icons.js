@@ -9,3 +9,15 @@ import partlyCloudyNight from './img/icons/partly-cloudy-night.svg';
 import rain from './img/icons/rain.svg';
 import snow from './img/icons/snow.svg';
 import wind from './img/icons/wind.svg';
+
+export const icons = {
+  'clear-day': clearDay,
+  'clear-night': clearNight,
+  cloudy: cloudy,
+  fog: fog,
+  'partly-cloudy-day': partlyCloudyDay,
+  'partly-cloudy-night': partlyCloudyNight,
+  rain: rain,
+  snow: snow,
+  wind: wind,
+};
