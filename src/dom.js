@@ -1,4 +1,5 @@
 // dom.js
+import { icons } from './icons.js';
 
 const errorSpan = document.querySelector('.error-message');
 const weatherContainer = document.querySelector('.weather-container');
@@ -21,7 +22,7 @@ export const renderWeather = weather => {
    </div> 
    <div class="city-stats">
      <div class="city-temperature">
-        <img src="./img/icons/${weather.icon}.svg">
+        <img src="${icons[weather.icon]}" alt="${weather.conditions}">
         <div class="temperature-display">
             <p class="temperature">${weather.temp}</p>
             <p>${weather.conditions}</p>
