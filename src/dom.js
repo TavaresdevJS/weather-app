@@ -15,6 +15,16 @@ export const renderWeather = weather => {
   const weatherMarkup = `<div class="city-name">
      <h2 class="city-header">${weather.resolvedAddress.charAt(0).toUpperCase() + weather.resolvedAddress.slice(1)}</h2>
    </div> 
+   <div class="city-stats">
+     <div class="city-temperature">
+        <img src="${weather.icon}">
+        <div class="temperature-display">
+            <p class="temperature">${weather.temp}</p>
+            <p>${weather.conditions}</p>
+            <p class="temp-min-max">min: ${weather.min}, max: ${weather.max}</p>
+        </div>
+     </div>
+   </div>
   `;
   weatherContainer.innerHTML = weatherMarkup;
 };
