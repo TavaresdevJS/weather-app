@@ -16,6 +16,7 @@ selectLocation.addEventListener('submit', async e => {
     const result = await getWeather(city);
     const weather = processWeather(result);
     console.log(weather);
+    renderWeather(weather);
   } catch (error) {
     showError(city);
   }
